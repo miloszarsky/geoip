@@ -1,5 +1,5 @@
-fastapi==0.109.2
-uvicorn[standard]==0.27.1
-geoip2==4.8.0
-pydantic==2.6.1
-python-multipart==0.0.9
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+geoip2==5.4.0
+pydantic==2.14.4
+python-multipart==0.0.34

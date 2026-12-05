@@ -3,14 +3,15 @@
 
 FROM python:3.11-slim
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install system dependencies (+ Debian security updates newer than the base image)
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     libmaxminddb0 \
     && rm -rf /var/lib/apt/lists/* \
     && apt-get clean
 
 # Install Python dependencies
-RUN pip install --no-cache-dir maxminddb
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir maxminddb
 
 # Create non-root user
 RUN groupadd -r geoip && useradd -r -g geoip geoip

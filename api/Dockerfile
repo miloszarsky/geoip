@@ -2,7 +2,7 @@
 # Multi-stage build for optimized production image
 
 # Stage 1: Build dependencies
-FROM python:3.12-slim as builder
+FROM python:3.12-slim AS builder
 
 WORKDIR /build
 
@@ -25,8 +25,8 @@ RUN groupadd -r geoip && useradd -r -g geoip geoip
 
 WORKDIR /app
 
-# Install runtime dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install runtime dependencies (+ Debian security updates newer than the base image)
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     libmaxminddb0 \
     curl \
     && rm -rf /var/lib/apt/lists/* \
@@ -34,7 +34,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Copy wheels from builder and install
 COPY --from=builder /build/wheels /wheels
-RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir /wheels/* && rm -rf /wheels
 
 # Copy application code
 COPY --chown=geoip:geoip main.py .

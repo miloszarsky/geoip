@@ -1,10 +1,10 @@
 # GeoIP WebUI Dockerfile
 # Nginx-based container serving static frontend files
 
-FROM nginx:1.25-alpine
+FROM nginx:1.30-alpine
 
-# Install curl for health checks
-RUN apk add --no-cache curl
+# Install curl for health checks (+ Alpine security updates newer than the base image)
+RUN apk upgrade --no-cache && apk add --no-cache curl
 
 # Remove default nginx config and content
 RUN rm -rf /etc/nginx/conf.d/default.conf /usr/share/nginx/html/*
